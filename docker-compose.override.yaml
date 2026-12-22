@@ -31,6 +31,12 @@ services:
       - "127.0.0.1:6392:6379"
     command: redis-server --dir /data --save 5 1
 
+  ffc-pay-responses-azurite:
+    volumes:
+      - azurite_data:/data
+    ports:
+      - "127.0.0.1:10180:10000"
+
 volumes:
   azurite_data:
   redis_data:

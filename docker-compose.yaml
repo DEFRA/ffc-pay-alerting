@@ -9,6 +9,10 @@ services:
       - ffc-pay-responses-azurite
       - ffc-pay-alerting-redis
       - ffc-pay-alerting-postgres
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-alerting-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -37,14 +41,20 @@ services:
   ffc-pay-responses-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --skipApiVersionCheck --loose --blobHost 0.0.0.0"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-pay-responses-azurite
 
   ffc-pay-alerting-redis:
     image: redis:4.0.14
+    security_opt:
+      - no-new-privileges:true
 
   ffc-pay-alerting-postgres:
-    image: postgres:11.4-alpine
+    image: postgres:16.5-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_pay_alerting
       POSTGRES_PASSWORD: ppp

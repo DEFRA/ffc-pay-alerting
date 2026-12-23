@@ -8,11 +8,10 @@ services:
     image: ffc-pay-alerting-development
     container_name: ffc-pay-alerting-development
     ports:
-      - "3025:3025"
-      - "9329:9229"
+      - "127.0.0.1:3025:3025"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     environment:
       AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-pay-responses-azurite:10000/devstoreaccount1;
     depends_on:
@@ -20,7 +19,7 @@ services:
 
   ffc-pay-alerting-postgres:
     ports:
-      - "5492:5432"
+      - "127.0.0.1:5492:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -29,8 +28,14 @@ services:
     volumes:
       - redis_data:/data
     ports:
-      - "6392:6379"
+      - "127.0.0.1:6392:6379"
     command: redis-server --dir /data --save 5 1
+
+  ffc-pay-responses-azurite:
+    volumes:
+      - azurite_data:/data
+    ports:
+      - "127.0.0.1:10180:10000"
 
 volumes:
   azurite_data:
